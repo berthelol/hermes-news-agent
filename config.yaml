@@ -1,0 +1,98 @@
+# ──────────────────────────────────────────────────────────────
+# Hermes News Agent — Configuration
+# Edit this file to customize your agent's behavior.
+# ──────────────────────────────────────────────────────────────
+
+# ── Schedule ───────────────────────────────────────────────────
+schedule:
+  cron: "0 * * * *"           # Every hour at :00
+  timezone: "Europe/Paris"     # IANA timezone for date calculations
+
+# ── Topics ─────────────────────────────────────────────────────
+# Each topic runs as a separate Twitter search.
+# Add/remove topics to customize what your agent tracks.
+topics:
+  ai-agents:
+    enabled: true
+    keywords:
+      - "AI agent"
+      - "agentic AI"
+      - "agent framework"
+      - "multi-agent"
+      - "autonomous agent"
+    min_likes: 50
+    min_retweets: 5
+    languages: ["en", "fr"]
+
+  ai-ecom:
+    enabled: true
+    keywords:
+      - "AI ecommerce"
+      - "AI shopify"
+      - "AI product"
+      - "AI storefront"
+      - "AI dropshipping"
+    min_likes: 30
+    min_retweets: 3
+    languages: ["en", "fr"]
+
+  ai-crypto:
+    enabled: true
+    keywords:
+      - "AI crypto"
+      - "on-chain agent"
+      - "decentralized AI"
+      - "AI token"
+      - "AI web3"
+    min_likes: 50
+    min_retweets: 5
+    languages: ["en", "fr"]
+
+  ai-regulation:
+    enabled: true
+    keywords:
+      - "AI regulation"
+      - "AI policy"
+      - "EU AI Act"
+      - "AI governance"
+      - "AI compliance"
+    min_likes: 30
+    min_retweets: 3
+    languages: ["en", "fr"]
+
+# ── Filters ────────────────────────────────────────────────────
+filters:
+  # Only original tweets, no replies
+  exclude_replies: true
+  # Rolling window: only tweets from the last N hours
+  lookback_hours: 24
+  # Max tweets to send to Hermes for scoring (keeps costs down)
+  max_tweets_per_topic: 15
+  # Minimum banger score to include in digest (0-10)
+  min_banger_score: 7
+  # Max items in final digest
+  max_digest_items: 5
+
+# ── Hermes (LLM) ──────────────────────────────────────────────
+hermes:
+  bin: "hermes"
+  model: "nousresearch/hermes-3-llama-3.1-405b"
+  provider: "openrouter"
+  # Max tokens for the scoring/digest response
+  max_tokens: 2000
+  # Timeout for Hermes spawn (ms)
+  timeout_ms: 120000
+
+# ── Telegram ───────────────────────────────────────────────────
+telegram:
+  # Send digest even if no bangers found? (sends "quiet day" message)
+  send_empty_digest: false
+  # Message format: "markdown" or "html"
+  parse_mode: "Markdown"
+
+# ── Data persistence ───────────────────────────────────────────
+data:
+  # Where to store seen tweets and memory
+  dir: "./data"
+  # Max age of seen-tweets entries before cleanup (days)
+  seen_tweets_ttl_days: 30

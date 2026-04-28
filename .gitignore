@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+data/seen-tweets.json
+data/memory.json
+logs/
+*.log
+
+# Hermes runtime (only config.yaml and SOUL.md are committed)
+hermes/.env
+hermes/auth.json
+hermes/auth.lock
+hermes/sessions/
+hermes/memories/
+hermes/cron/
+hermes/logs/
+hermes/state.db
+hermes/models_dev_cache.json
+hermes/.update_check
+hermes/.skills_prompt_snapshot.json
+hermes/skills/
+hermes/state.db

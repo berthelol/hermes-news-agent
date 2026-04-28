@@ -1,0 +1,31 @@
+services:
+  hermes-news:
+    build: .
+    env_file: .env
+    volumes:
+      # Persist seen tweets + memory across restarts
+      - ./data:/app/data
+      # Mount config so you can edit without rebuilding
+      - ./config.yaml:/app/config.yaml:ro
+      - ./SOUL.md:/app/SOUL.md:ro
+    restart: "no"   # Cron handles scheduling, container runs once per invocation
+
+  # Cron scheduler — runs the scan on the schedule defined in config.yaml
+  # Override the cron expression via SCAN_CRON env var (default: hourly)
+  cron:
+    build: .
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+      - ./SOUL.md:/app/SOUL.md:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "${SCAN_CRON:-0 * * * *} cd /app && node dist/index.js >> /app/data/cron.log 2>&1" > /etc/cron.d/hermes-news
+        chmod 0644 /etc/cron.d/hermes-news
+        crontab /etc/cron.d/hermes-news
+        echo "[cron] Scheduled: ${SCAN_CRON:-0 * * * *}"
+        echo "[cron] Starting crond..."
+        cron -f
+    restart: unless-stopped

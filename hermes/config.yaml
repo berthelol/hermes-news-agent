@@ -1,0 +1,16 @@
+# Hermes Agent config for the news scanner
+# This overrides ~/.hermes/config.yaml when HERMES_HOME is set
+model:
+  default: anthropic/claude-sonnet-4
+  provider: openrouter
+
+agent:
+  max_turns: 5
+  reasoning_effort: low
+
+compression:
+  enabled: false
+
+display:
+  tool_progress: off
+  streaming: false
